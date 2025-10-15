@@ -1,52 +1,61 @@
-# Mi Tkinter App
+# Reloj (Tkinter)
 
-Este proyecto es una aplicación de interfaz gráfica desarrollada en Python utilizando Tkinter. La aplicación tiene como objetivo proporcionar una interfaz de usuario intuitiva y funcional.
+Aplicación de reloj escrita en Python con GUI basada en Tkinter. Muestra un reloj analógico en un Canvas, una etiqueta digital opcional y una UI de alarmas (agregar/activar/desactivar/eliminar). Funciona en Windows, Linux y macOS (el sonido de alarma usa winsound en Windows si está disponible).
 
-## Estructura del Proyecto
+## Características
+- Reloj analógico con redibujo responsivo.
+- Visualización digital (mostrar/ocultar).
+- Alternar visualización de segundos.
+- Alarmas en formato HH:MM o HH:MM:SS con notificación modal y sonido (si está disponible).
+- Widgets personalizados en src/gui/widgets.py para estilo.
 
-El proyecto está organizado de la siguiente manera:
-
+## Estructura del proyecto
 ```
-mi-tkinter-app
+Clock
 ├── src
-│   ├── app.py                # Punto de entrada de la aplicación
-│   ├── gui                   # Módulo que contiene la interfaz gráfica
-│   │   ├── __init__.py       # Inicializa el paquete gui
-│   │   ├── main_window.py     # Define la ventana principal de la aplicación
-│   │   └── widgets.py         # Contiene widgets personalizados
-│   ├── controllers            # Módulo para la lógica de control
-│   │   └── __init__.py       # Inicializa el paquete controllers
-│   ├── models                 # Módulo para la lógica de datos
-│   │   └── __init__.py       # Inicializa el paquete models
-│   └── utils                  # Módulo para utilidades
-│       └── __init__.py       # Inicializa el paquete utils
-├── tests                      # Módulo para pruebas
-│   └── test_app.py           # Pruebas unitarias para la aplicación
-├── requirements.txt           # Dependencias del proyecto
-├── .gitignore                 # Archivos y directorios a ignorar por Git
-└── README.md                  # Documentación del proyecto
+│   ├── app.py
+│   ├── gui
+│   │   ├── __init__.py
+│   │   ├── main_window.py
+│   │   ├── clock_canvas.py
+│   │   └── widgets.py
+│   ├── controllers
+│   │   └── __init__.py
+│   └── models
+│       └── __init__.py
+└── README.md
 ```
+
+## Requisitos
+- Python 3.8+
+- Tkinter (suele incluirse con Python).  
+- En Windows, winsound (módulo estándar) se usa para reproducir sonido de alarma si está disponible.
 
 ## Instalación
-
-Para instalar las dependencias necesarias, ejecute el siguiente comando:
-
+No hay dependencias externas por defecto. Si usa un entorno virtual:
 ```
-pip install -r requirements.txt
+python -m venv .venv
+.venv\Scripts\activate    # Windows
+pip install --upgrade pip
 ```
 
 ## Ejecución
-
-Para ejecutar la aplicación, utilice el siguiente comando:
-
+Ejecutar desde la raíz del proyecto:
+```
+python -m src.app
+```
+(o)
 ```
 python src/app.py
 ```
 
-## Contribuciones
+## Uso rápido
+- Escribir hora en el campo "Alarma" con formato `HH:MM` o `HH:MM:SS` y pulsar "Agregar".
+- Las alarmas aparecen en la lista; usar "Activar/Desactivar" o "Eliminar".
+- Al sonar, aparece una ventana modal con botón "Detener".
 
-Las contribuciones son bienvenidas. Si desea contribuir, por favor abra un issue o envíe un pull request.
+## Contribuciones
+Abrir issues o pull requests. Seguir buenas prácticas de Python y mantener compatibilidad con la librería estándar.
 
 ## Licencia
-
-Este proyecto está bajo la Licencia MIT.
+MIT.
